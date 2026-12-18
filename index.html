@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#6558d3">
+<meta name="theme-color" content="#10131d">
 <title>برنامه‌ریز مطالعه من</title>
 <style>
-:root{--bg:#f6f5fb;--card:#fff;--ink:#25243a;--muted:#77758d;--primary:#6558d3;--soft:#efedff;--line:#eceaf3;--green:#16866a;--shadow:0 8px 28px #30266b0d}
+:root{color-scheme:dark;--bg:#0d111b;--card:#171e2b;--ink:#edf1fa;--muted:#9aa6ba;--primary:#8b7cff;--soft:#292744;--line:#2a3445;--green:#49c6a2;--shadow:0 8px 28px #0005}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,"Segoe UI",sans-serif;line-height:1.65}
 button,input{font:inherit}
@@ -21,26 +21,39 @@ h1{font-size:clamp(23px,4vw,32px);margin:0;font-weight:800}
 .panel{padding:19px}
 .panel h2{font-size:18px;margin:0 0 13px}
 .row{display:flex;gap:9px;align-items:center}
-input[type=text],input[type=number]{min-width:0;width:100%;border:1px solid var(--line);border-radius:11px;padding:11px 12px;background:#fff;color:var(--ink);outline:none}
+input[type=text],input[type=number]{min-width:0;width:100%;border:1px solid var(--line);border-radius:11px;padding:11px 12px;background:#111827;color:var(--ink);outline:none}
 input:focus{border-color:var(--primary);box-shadow:0 0 0 3px #6558d31a}
 button.primary{background:var(--primary);color:white;border:0;border-radius:11px;padding:10px 15px;font-weight:700;white-space:nowrap}
-button.ghost{border:1px solid var(--line);background:white;color:var(--ink);border-radius:10px;padding:8px 12px}
+button.ghost{border:1px solid var(--line);background:#1c2534;color:var(--ink);border-radius:10px;padding:8px 12px}
 button.iconbtn{border:0;background:transparent;color:#a09db1;padding:2px 7px;font-size:18px}
 .exam-form{display:grid;grid-template-columns:1fr 1fr auto;gap:8px}
 .date-fields{display:flex;gap:6px}
 .date-fields input{width:33%;text-align:center}
 .hint{font-size:12px;color:var(--muted);margin:8px 0 0}
 .exam-list{display:grid;gap:8px}
-.exam{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 11px;border-radius:12px;background:#faf9ff;border:1px solid #f0eef8}
+.exam{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 11px;border-radius:12px;background:#20283a;border:1px solid var(--line)}
 .exam strong{font-size:14px}
 .exam small{display:block;color:var(--muted);font-size:12px}
 .count{color:var(--primary);font-size:12px;font-weight:700;white-space:nowrap}
 .weekbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:23px 0 13px}
 .weekbar h2{margin:0;font-size:20px}
 .nav{display:flex;gap:7px}
-.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
+.week-label{grid-column:1/-1;color:var(--primary);font-size:13px;font-weight:800;padding:5px 2px 0}
+.day-card{min-width:0;padding:7px;min-height:116px;display:flex;flex-direction:column}
+.day-card.today{border:2px solid var(--primary);padding:6px;background:#24243d}
+.day-head{display:block;margin-bottom:5px}
+.day-head strong{font-size:12px}
+.day-head small{font-size:10px}
+.exam-chip{font-size:10px;line-height:1.4;color:#f4c96b;background:#40351f;border-radius:7px;padding:4px;margin:3px 0;overflow-wrap:anywhere}
+.day-card .tasks{font-size:10px;gap:3px}
+.day-card .task{font-size:10px;gap:3px}
+.day-card .task button{padding:0 2px}
+.day-card .addline{padding-top:5px}
+.day-card .addline input{font-size:10px;padding:5px 4px}
+.day-card .addline button{width:25px;flex:0 0 25px}
 .day-card{padding:12px;min-height:210px;display:flex;flex-direction:column}
-.day-card.today{border:2px solid var(--primary);padding:11px;background:#fdfcff}
+.day-card.today{border:2px solid var(--primary);padding:11px;background:#20253a}
 .day-head{display:flex;justify-content:space-between;align-items:center;gap:4px;margin-bottom:9px}
 .day-head strong{font-size:14px}
 .day-head small{display:block;color:var(--muted);font-size:11px}
@@ -55,8 +68,8 @@ button.iconbtn{border:0;background:transparent;color:#a09db1;padding:2px 7px;fon
 .addline button{border:0;background:var(--soft);color:var(--primary);border-radius:9px;width:34px;font-size:19px;font-weight:700}
 .empty{color:#aaa7b6;font-size:12px;padding:6px 0}
 .footer{text-align:center;color:var(--muted);font-size:12px;margin-top:22px}
-@media(max-width:850px){.week{grid-template-columns:repeat(2,minmax(0,1fr))}.day-card{min-height:175px}.topgrid{grid-template-columns:1fr}}
-@media(max-width:430px){.wrap{padding:19px 12px 40px}.week{grid-template-columns:1fr 1fr;gap:8px}.day-card{padding:10px}.exam-form{grid-template-columns:1fr}.date-fields{grid-column:1}.exam-form button{grid-column:1}.today-pill{font-size:11px;padding:6px 9px}}
+@media(max-width:850px){.topgrid{grid-template-columns:1fr}.week{gap:4px}.day-card{min-height:100px;padding:5px}.day-card.today{padding:4px}}
+@media(max-width:430px){.wrap{padding:12px 7px 30px}.week{grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}.day-card{padding:3px;min-height:92px;border-radius:9px}.day-card.today{padding:2px}.day-head strong{font-size:10px}.day-head small{font-size:8px}.exam-chip{font-size:8px;padding:2px}.day-card .empty{font-size:8px;padding:2px 0}.day-card .task{font-size:8px}.day-card .task input{width:11px;height:11px}.day-card .addline input{font-size:8px;padding:3px 2px}.day-card .addline button{width:19px;flex-basis:19px;font-size:14px}.exam-form{grid-template-columns:1fr}.date-fields{grid-column:1}.exam-form button{grid-column:1}.today-pill{font-size:10px;padding:5px 7px}h1{font-size:20px}.panel{padding:12px}.weekbar h2{font-size:15px}.nav button{font-size:10px;padding:5px}}
 </style>
 </head>
 <body>
@@ -90,7 +103,7 @@ button.iconbtn{border:0;background:transparent;color:#a09db1;padding:2px 7px;fon
   </div>
 </section>
 <div class="weekbar">
-  <h2 id="weekTitle">برنامه این هفته</h2>
+  <h2 id="weekTitle">برنامه دو هفته آینده</h2>
   <div class="nav">
     <button class="ghost" id="prevWeek" aria-label="هفته قبل">→ هفته قبل</button>
     <button class="ghost" id="thisWeek">این هفته</button>
@@ -112,6 +125,19 @@ const STORE='study-planner-v1';
 let data={tasks:{},exams:[]};
 try{data={...data,...JSON.parse(localStorage.getItem(STORE)||'{}')}}catch(e){}
 let weekOffset=0;
+// Exam dates transcribed from the uploaded school timetable (Dey 1405).
+const schoolExams=[
+ ['فارسی',5],['املا و نگارش',6],['اجتماعی',8],['زبان',9],
+ ['ریاضی',12],['عربی',14],['از من تا خدا',15],['فیزیک',19],
+ ['شیمی',20],['زیست‌شناسی',21],['ادونس',23]
+];
+if(!data.exams.some(x=>x.source==='school-timetable-1405')){
+  for(const [name,day] of schoolExams){
+    const date=dateFromJalali(1405,10,day);
+    data.exams.push({id:'school-1405-10-'+day,name,date:iso(date),source:'school-timetable-1405'});
+  }
+  save();
+}
 const today=new Date(); today.setHours(0,0,0,0);
 function iso(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
 function fromIso(s){const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)}
@@ -159,33 +185,39 @@ function renderExams(){
   });
 }
 function renderWeek(){
-  const start=weekStart();
-  $('weekTitle').textContent=weekOffset===0?'برنامه این هفته':weekOffset>0?`برنامه ${faNum(weekOffset)} هفته بعد`:`برنامه ${faNum(Math.abs(weekOffset))} هفته قبل`;
+  const start=weekStart(); start.setDate(start.getDate()+weekOffset*14);
+  $('weekTitle').textContent=weekOffset===0?'برنامه دو هفته آینده':weekOffset>0?`برنامه ${faNum(weekOffset*2)} هفته بعد`:`برنامه ${faNum(Math.abs(weekOffset*2))} هفته قبل`;
   const root=$('week');root.innerHTML='';
-  for(let i=0;i<7;i++){
-    const d=new Date(start);d.setDate(start.getDate()+i);const key=iso(d);const isToday=key===iso(today);
-    const card=document.createElement('article');card.className='day-card'+(isToday?' today':'');
-    const head=document.createElement('div');head.className='day-head';
-    const name=document.createElement('div');const strong=document.createElement('strong');strong.textContent=shortDays[i];
-    const small=document.createElement('small');small.textContent=jalaliText(d);name.append(strong,small);head.append(name);
-    if(isToday){const tag=document.createElement('span');tag.className='today-tag';tag.textContent='امروز';head.append(tag)}
-    const tasks=document.createElement('div');tasks.className='tasks';
-    const arr=data.tasks[key]||[];
-    if(!arr.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='هنوز برنامه‌ای نداری';tasks.append(empty)}
-    arr.forEach(task=>{
-      const line=document.createElement('label');line.className='task'+(task.done?' done':'');
-      const check=document.createElement('input');check.type='checkbox';check.checked=!!task.done;
-      check.onchange=()=>{task.done=check.checked;save();renderWeek()};
-      const span=document.createElement('span');span.textContent=task.text;
-      const del=document.createElement('button');del.className='iconbtn';del.type='button';del.textContent='×';del.title='حذف کار';
-      del.onclick=()=>{data.tasks[key]=(data.tasks[key]||[]).filter(t=>t.id!==task.id);save();renderWeek()};
-      line.append(check,span,del);tasks.append(line);
-    });
-    const form=document.createElement('form');form.className='addline';
-    const input=document.createElement('input');input.type='text';input.placeholder='مثلاً ریاضی، فصل ۲';input.maxLength=100;input.setAttribute('aria-label','کار جدید');
-    const add=document.createElement('button');add.type='submit';add.textContent='+';add.title='افزودن کار';
-    form.append(input,add);form.onsubmit=e=>{e.preventDefault();const text=input.value.trim();if(!text)return;(data.tasks[key]??=[]).push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random()),text,done:false});save();renderWeek()};
-    card.append(head,tasks,form);root.append(card);
+  for(let w=0;w<2;w++){
+    const label=document.createElement('div');label.className='week-label';label.textContent=w===0?'هفته اول':'هفته دوم';root.append(label);
+    for(let i=0;i<7;i++){
+      const d=new Date(start);d.setDate(start.getDate()+w*7+i);const key=iso(d);const isToday=key===iso(today);
+      const card=document.createElement('article');card.className='day-card'+(isToday?' today':'');
+      const head=document.createElement('div');head.className='day-head';
+      const name=document.createElement('div');const strong=document.createElement('strong');strong.textContent=shortDays[i];
+      const small=document.createElement('small');small.textContent=jalaliParts(d).day+' '+jalaliParts(d).month;name.append(strong,small);head.append(name);
+      if(isToday){const tag=document.createElement('span');tag.className='today-tag';tag.textContent='امروز';head.append(tag)}
+      card.append(head);
+      const exam=data.exams.find(ex=>ex.date===key);
+      if(exam){const chip=document.createElement('div');chip.className='exam-chip';chip.textContent='📝 '+exam.name;card.append(chip)}
+      const tasks=document.createElement('div');tasks.className='tasks';
+      const arr=data.tasks[key]||[];
+      if(!arr.length&&!exam){const empty=document.createElement('div');empty.className='empty';empty.textContent='—';tasks.append(empty)}
+      arr.forEach(task=>{
+        const line=document.createElement('label');line.className='task'+(task.done?' done':'');
+        const check=document.createElement('input');check.type='checkbox';check.checked=!!task.done;
+        check.onchange=()=>{task.done=check.checked;save();renderWeek()};
+        const span=document.createElement('span');span.textContent=task.text;
+        const del=document.createElement('button');del.className='iconbtn';del.type='button';del.textContent='×';del.title='حذف کار';
+        del.onclick=()=>{data.tasks[key]=(data.tasks[key]||[]).filter(t=>t.id!==task.id);save();renderWeek()};
+        line.append(check,span,del);tasks.append(line);
+      });
+      const form=document.createElement('form');form.className='addline';
+      const input=document.createElement('input');input.type='text';input.placeholder='کار…';input.maxLength=100;input.setAttribute('aria-label','کار جدید');
+      const add=document.createElement('button');add.type='submit';add.textContent='+';add.title='افزودن کار';
+      form.append(input,add);form.onsubmit=e=>{e.preventDefault();const text=input.value.trim();if(!text)return;(data.tasks[key]??=[]).push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random()),text,done:false});save();renderWeek()};
+      card.append(tasks,form);root.append(card);
+    }
   }
 }
 $('examForm').onsubmit=e=>{
