@@ -185,8 +185,8 @@ function renderExams(){
   });
 }
 function renderWeek(){
-  const start=weekStart(); start.setDate(start.getDate()+weekOffset*14);
-  $('weekTitle').textContent=weekOffset===0?'برنامه دو هفته آینده':weekOffset>0?`برنامه ${faNum(weekOffset*2)} هفته بعد`:`برنامه ${faNum(Math.abs(weekOffset*2))} هفته قبل`;
+  const start=weekStart(); start.setDate(start.getDate()+weekOffset*7);
+  $('weekTitle').textContent=weekOffset===0?'برنامه دو هفته آینده':weekOffset>0?`برنامه از هفته ${faNum(weekOffset)} بعد`:`برنامه از هفته ${faNum(Math.abs(weekOffset))} قبل`;
   const root=$('week');root.innerHTML='';
   for(let w=0;w<2;w++){
     const label=document.createElement('div');label.className='week-label';label.textContent=w===0?'هفته اول':'هفته دوم';root.append(label);
