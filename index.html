@@ -26,14 +26,14 @@ input:focus{border-color:var(--primary);box-shadow:0 0 0 3px #6558d31a}
 button.primary{background:var(--primary);color:white;border:0;border-radius:11px;padding:10px 15px;font-weight:700;white-space:nowrap}
 button.ghost{border:1px solid var(--line);background:#1c2534;color:var(--ink);border-radius:10px;padding:8px 12px}
 button.iconbtn{border:0;background:transparent;color:#a09db1;padding:2px 7px;font-size:18px}
-.exam-form{display:grid;grid-template-columns:1fr 1fr auto;gap:8px}
+.exam-form{display:grid;grid-template-columns:1fr 1fr auto auto;gap:8px}
 .date-fields{display:flex;gap:6px}
 .date-fields input{width:33%;text-align:center}
 .hint{font-size:12px;color:var(--muted);margin:8px 0 0}
 .exam-list{display:grid;gap:8px}
 .exam{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 11px;border-radius:12px;background:#20283a;border:1px solid var(--line)}
 .exam strong{font-size:14px}
-.exam small{display:block;color:var(--muted);font-size:12px}
+.exam small{display:block;color:var(--muted);font-size:12px}.exam-amount{width:76px!important;padding:6px 5px!important;font-size:11px!important;text-align:center}.exam-amount-wrap{display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--muted);font-size:9px;white-space:nowrap}
 .count{color:var(--primary);font-size:12px;font-weight:700;white-space:nowrap}
 .weekbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:23px 0 13px}
 .weekbar h2{margin:0;font-size:20px}
@@ -69,7 +69,7 @@ button.iconbtn{border:0;background:transparent;color:#a09db1;padding:2px 7px;fon
 .empty{color:#aaa7b6;font-size:12px;padding:6px 0}
 .footer{text-align:center;color:var(--muted);font-size:12px;margin-top:22px}
 @media(max-width:850px){.topgrid{grid-template-columns:1fr}.week{gap:4px}.day-card{min-height:100px;padding:5px}.day-card.today{padding:4px}}
-@media(max-width:430px){.wrap{padding:12px 7px 30px}.week{grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}.day-card{padding:3px;min-height:92px;border-radius:9px}.day-card.today{padding:2px}.day-head strong{font-size:10px}.day-head small{font-size:8px}.exam-chip{font-size:8px;padding:2px}.day-card .empty{font-size:8px;padding:2px 0}.day-card .task{font-size:8px}.day-card .task input{width:11px;height:11px}.day-card .addline input{font-size:8px;padding:3px 2px}.day-card .addline button{width:19px;flex-basis:19px;font-size:14px}.exam-form{grid-template-columns:1fr}.date-fields{grid-column:1}.exam-form button{grid-column:1}.hint,.topgrid .panel:nth-child(2){display:none}.exam-list{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:9px!important}.exam{padding:6px;min-width:0;align-items:flex-start}.exam strong{font-size:10px}.exam small{font-size:9px}.count{font-size:9px;white-space:normal}.exam .iconbtn{font-size:14px}.today-pill{font-size:10px;padding:5px 7px}h1{font-size:20px}.panel{padding:12px}.weekbar h2{font-size:15px}.nav button{font-size:10px;padding:5px}}
+@media(max-width:430px){.wrap{padding:12px 7px 30px}.week{grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}.day-card{padding:3px;min-height:92px;border-radius:9px}.day-card.today{padding:2px}.day-head strong{font-size:10px}.day-head small{font-size:8px}.exam-chip{font-size:8px;padding:2px}.day-card .empty{font-size:8px;padding:2px 0}.day-card .task{font-size:8px}.day-card .task input{width:11px;height:11px}.day-card .addline input{font-size:8px;padding:3px 2px}.day-card .addline button{width:19px;flex-basis:19px;font-size:14px}.exam-form{grid-template-columns:1fr}.date-fields{grid-column:1}.exam-form #examAmount{grid-column:1}.exam-form button{grid-column:1}.hint,.topgrid .panel:nth-child(2){display:none}.exam-list{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:9px!important}.exam{padding:6px;min-width:0;align-items:flex-start}.exam strong{font-size:10px}.exam small{font-size:9px}.count{font-size:9px;white-space:normal}.exam .iconbtn{font-size:14px}.today-pill{font-size:10px;padding:5px 7px}h1{font-size:20px}.panel{padding:12px}.weekbar h2{font-size:15px}.nav button{font-size:10px;padding:5px}}
 </style>
 </head>
 <body>
@@ -88,7 +88,7 @@ button.iconbtn{border:0;background:transparent;color:#a09db1;padding:2px 7px;fon
         <input id="examMonth" type="number" inputmode="numeric" placeholder="ماه" min="1" max="12" required>
         <input id="examDay" type="number" inputmode="numeric" placeholder="روز" min="1" max="31" required>
       </div>
-      <button class="primary" type="submit">افزودن امتحان</button>
+      <input id="examAmount" type="number" inputmode="numeric" min="1" max="100" placeholder="تعداد درس / فصل (اختیاری)"><button class="primary" type="submit">افزودن امتحان</button>
     </form>
     <p class="hint">تاریخ را به شمسی وارد کن؛ مثلاً ۱۴۰۵ / ۱۰ / ۲۵.</p>
     <div class="exam-list" id="examList" style="margin-top:12px"></div>
@@ -179,9 +179,9 @@ function renderExams(){
     const date=document.createElement('small');date.textContent=jalaliText(d);
     info.append(name,date);
     const right=document.createElement('div');right.style.display='flex';right.style.alignItems='center';right.style.gap='5px';
-    const count=document.createElement('span');count.className='count';count.textContent=label;
+    const amountWrap=document.createElement('label');amountWrap.className='exam-amount-wrap';amountWrap.textContent='درس/فصل';const amount=document.createElement('input');amount.className='exam-amount';amount.type='number';amount.min='1';amount.max='100';amount.inputMode='numeric';amount.placeholder='تعداد';amount.value=ex.amount??'';amount.setAttribute('aria-label','تعداد درس یا فصل');amount.onchange=()=>{const v=amount.value.trim();ex.amount=v&&Number(v)>=1&&Number(v)<=100?Number(v):'';save();amount.value=ex.amount||''};amountWrap.append(amount);const count=document.createElement('span');count.className='count';count.textContent=label;
     const del=document.createElement('button');del.className='iconbtn';del.type='button';del.textContent='×';del.title='حذف امتحان';del.onclick=()=>{data.exams=data.exams.filter(x=>x.id!==ex.id);save();renderExams()};
-    right.append(count,del);el.append(info,right);list.append(el);
+    right.append(amountWrap,count,del);el.append(info,right);list.append(el);
   });
 }
 function renderWeek(){
@@ -221,11 +221,11 @@ function renderWeek(){
   }
 }
 $('examForm').onsubmit=e=>{
-  e.preventDefault();const name=$('examName').value.trim(),y=+$('examYear').value,m=+$('examMonth').value,d=+$('examDay').value;
-  if(!name||m<1||m>12||d<1||d>(m<=6?31:30)){alert('لطفاً نام درس و تاریخ شمسی معتبر وارد کن.');return}
+  e.preventDefault();const name=$('examName').value.trim(),y=+$('examYear').value,m=+$('examMonth').value,d=+$('examDay').value,amountRaw=$('examAmount').value.trim(),amount=amountRaw?Number(amountRaw):'';
+  if(!name||m<1||m>12||d<1||d>(m<=6?31:30)||(amountRaw&&(!Number.isInteger(amount)||amount<1||amount>100))){alert('لطفاً نام درس و تاریخ شمسی معتبر وارد کن.');return}
   const date=dateFromJalali(y,m,d);if(!date||date.getFullYear()<1900||date.getFullYear()>2200){alert('سال یا تاریخ معتبر نیست.');return}
   const check=Object.fromEntries(faNumeric.formatToParts(date).filter(p=>p.type!=='literal').map(p=>[p.type,p.value]));if(Number(check.year)!==y||Number(check.month)!==m||Number(check.day)!==d){alert('این تاریخ در تقویم شمسی معتبر نیست.');return}
-  data.exams.push({id:String(Date.now()),name,date:iso(date)});save();e.target.reset();renderExams();
+  data.exams.push({id:String(Date.now()),name,date:iso(date),amount});save();e.target.reset();renderExams();
 };
 $('prevWeek').onclick=()=>{weekOffset--;renderWeek()};
 $('nextWeek').onclick=()=>{weekOffset++;renderWeek()};
