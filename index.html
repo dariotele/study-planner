@@ -192,7 +192,7 @@ $('examForm').onsubmit=e=>{
   e.preventDefault();const name=$('examName').value.trim(),y=+$('examYear').value,m=+$('examMonth').value,d=+$('examDay').value;
   if(!name||m<1||m>12||d<1||d>(m<=6?31:30)){alert('لطفاً نام درس و تاریخ شمسی معتبر وارد کن.');return}
   const date=dateFromJalali(y,m,d);if(!date||date.getFullYear()<1900||date.getFullYear()>2200){alert('سال یا تاریخ معتبر نیست.');return}
-  const check=jalaliParts(date);if(Number(check.year.replace(/\D/g,''))!==y||Number(check.month.replace(/\D/g,''))!==m||Number(check.day.replace(/\D/g,''))!==d){alert('این تاریخ در تقویم شمسی معتبر نیست.');return}
+  const check=Object.fromEntries(faNumeric.formatToParts(date).filter(p=>p.type!=='literal').map(p=>[p.type,p.value]));if(Number(check.year)!==y||Number(check.month)!==m||Number(check.day)!==d){alert('این تاریخ در تقویم شمسی معتبر نیست.');return}
   data.exams.push({id:String(Date.now()),name,date:iso(date)});save();e.target.reset();renderExams();
 };
 $('prevWeek').onclick=()=>{weekOffset--;renderWeek()};
